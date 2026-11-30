@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BloomWell — Wellness Sustainability &amp; Health Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40" class="brand-svg">
+              <circle cx="20" cy="20" r="19" fill="#E3F5E9" />
+              <path
+                d="M20 30V18M20 20C14 20 11 15 12 10C17 10 20 14 20 20ZM20 18C26 18 29 13 28 9C23 9 20 13 20 18Z"
+                fill="#52B788"
+                stroke="#2D6A4F"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">BloomWell</span>
+            <span class="brand-tag">Eco &amp; Health</span>
+          </div>
+          <button
+            id="sidebar-close"
+            class="sidebar-close"
+            type="button"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <nav aria-label="Dashboard sections">
+          <ul class="nav-list">
+            <li>
+              <a href="#overview" class="nav-link active" data-view="overview">
+                <span class="nav-icon" aria-hidden="true">🌿</span>
+                <span>Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sustainability" class="nav-link" data-view="sustainability">
+                <span class="nav-icon" aria-hidden="true">🌍</span>
+                <span>Eco Footprint</span>
+              </a>
+            </li>
+            <li>
+              <a href="#health" class="nav-link" data-view="health">
+                <span class="nav-icon" aria-hidden="true">💗</span>
+                <span>Body &amp; Mind</span>
+              </a>
+            </li>
+            <li>
+              <a href="#habits" class="nav-link" data-view="habits">
+                <span class="nav-icon" aria-hidden="true">✨</span>
+                <span>Daily Habits</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">
+            <span class="pill pill-mint">🌱 Planet Fact</span>
+          </div>
+          <p id="sidebar-fact" class="sidebar-fact-text">
+            Walking 3 km instead of driving saves ~0.6 kg CO₂ and boosts mood endorphins!
+          </p>
+          <button id="btn-next-fact" class="btn-soft btn-small" type="button">
+            Next cozy tip →
+          </button>
+        </div>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            ☰
+          </button>
+          <div>
+            <h1 id="greeting-title">Good Afternoon, Friend!</h1>
+            <p class="topbar-subtitle" id="today-date">
+              Kind to your body, gentle on the Earth
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="air-pill" title="Local Air &amp; Wellness Vibe">
+            <span class="air-dot" aria-hidden="true"></span>
+            <span>Air Quality: Fresh (AQI 28)</span>
+          </div>
+
+          <div class="timeframe-group" role="group" aria-label="Select timeframe">
+            <button type="button" class="timeframe-btn active" data-range="today">
+              Today
+            </button>
+            <button type="button" class="timeframe-btn" data-range="week">
+              Week
+            </button>
+            <button type="button" class="timeframe-btn" data-range="month">
+              Month
+            </button>
+          </div>
+
+          <button id="btn-reset-day" class="btn-outline" type="button" title="Reset today's counters">
+            ↻ Reset
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Hero Companion Banner -->
+        <section class="hero-card" data-section="overview">
+          <div class="hero-mascot-wrap">
+            <div class="mascot-bubble" id="mascot-speech">
+              Yay! You're glowing green today!
+            </div>
+            <div class="mascot-container" aria-hidden="true">
+              <svg viewBox="0 0 140 140" class="mascot-svg" id="sprout-mascot">
+                <!-- Soft halo -->
+                <circle cx="70" cy="74" r="56" fill="#E6F7EC" />
+                <!-- Pot / Cozy Body -->
+                <path
+                  d="M38 74C38 56 52 46 70 46C88 46 102 56 102 74C102 98 90 116 70 116C50 116 38 98 38 74Z"
+                  fill="#A3E4B5"
+                  stroke="#3A7D56"
+                  stroke-width="3"
+                />
+                <!-- Sprout stem & leaves -->
+                <path
+                  d="M70 46C70 34 70 28 70 25"
+                  stroke="#3A7D56"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M70 30C58 28 50 18 55 12C64 11 70 20 70 30Z"
+                  fill="#6BCB77"
+                  stroke="#3A7D56"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M70 28C82 26 90 16 85 10C76 9 70 18 70 28Z"
+                  fill="#8CE08A"
+                  stroke="#3A7D56"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <!-- Cute cheeks -->
+                <ellipse cx="52" cy="82" rx="6" ry="3.5" fill="#FF9E9E" opacity="0.8" />
+                <ellipse cx="88" cy="82" rx="6" ry="3.5" fill="#FF9E9E" opacity="0.8" />
+                <!-- Eyes (happy arc or open) -->
+                <g id="mascot-eyes">
+                  <circle cx="57" cy="73" r="4" fill="#264734" />
+                  <circle cx="83" cy="73" r="4" fill="#264734" />
+                  <circle cx="58.5" cy="71.5" r="1.4" fill="#FFFFFF" />
+                  <circle cx="84.5" cy="71.5" r="1.4" fill="#FFFFFF" />
+                </g>
+                <!-- Smile -->
+                <path
+                  id="mascot-mouth"
+                  d="M63 82Q70 89 77 82"
+                  fill="none"
+                  stroke="#264734"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <!-- Little heart badge -->
+                <path
+                  d="M70 103C70 103 61 97 61 92.5C61 90 63 88.5 65.5 88.5C67.5 88.5 69.2 89.8 70 91.2C70.8 89.8 72.5 88.5 74.5 88.5C77 88.5 79 90 79 92.5C79 97 70 103 70 103Z"
+                  fill="#FF8A7A"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-summary">
+            <div class="hero-name-row">
+              <span class="pill pill-peach">🌸 Daily Harmony</span>
+              <form id="name-form" class="inline-name-form">
+                <label for="profile-name-input" class="sr-only">Your nickname</label>
+                <input
+                  type="text"
+                  id="profile-name-input"
+                  placeholder="Your nickname..."
+                  maxlength="20"
+                />
+                <button type="submit" class="btn-soft btn-small">Save</button>
+              </form>
+            </div>
+            <h2>Your Eco-Wellness Bloom Score</h2>
+            <p class="hero-desc" id="hero-subtext">
+              Every mindful breath, glass of water, and green step helps both you and our planet thrive.
+            </p>
+            <div class="hero-mini-bars">
+              <div class="mini-meter">
+                <div class="mini-meter-label">
+                  <span>🌱 Sustainability</span>
+                  <strong id="eco-score-label">78%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-green" id="eco-score-bar" style="width: 78%"></div>
+                </div>
+              </div>
+              <div class="mini-meter">
+                <div class="mini-meter-label">
+                  <span>💗 Personal Health</span>
+                  <strong id="health-score-label">82%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-coral" id="health-score-bar" style="width: 82%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-ring-card" aria-label="Combined Bloom Score">
+            <svg viewBox="0 0 120 120" class="bloom-ring-svg">
+              <circle class="ring-bg" cx="60" cy="60" r="50" />
+              <circle
+                class="ring-progress"
+                id="bloom-ring-circle"
+                cx="60"
+                cy="60"
+                r="50"
+              />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-value" id="bloom-score-value">80</span>
+              <span class="ring-unit">/ 100</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stat Cards -->
+        <section class="stat-cards" aria-label="Key sustainability and health metrics" data-section="overview">
+          <!-- Water / Reusable Bottle -->
+          <article class="stat-card card-sky" data-category="health sustainability">
+            <div class="stat-top">
+              <span class="stat-icon-badge badge-sky" aria-hidden="true">💧</span>
+              <span class="stat-tag">Health + Zero Waste</span>
+            </div>
+            <p class="stat-label">Hydration (Reusable Bottle)</p>
+            <p class="stat-value" id="stat-water">6 / 8 cups</p>
+            <p class="stat-sub" id="stat-water-sub">Saved 3 plastic bottles today</p>
+            <div class="stat-actions">
+              <button id="btn-water-minus" class="btn-chip" type="button" aria-label="Decrease water cups">
+                −
+              </button>
+              <button id="btn-water-plus" class="btn-chip btn-chip-sky" type="button">
+                +1 Cup 💧
+              </button>
+            </div>
+          </article>
+
+          <!-- Carbon Saved -->
+          <article class="stat-card card-mint" data-category="sustainability">
+            <div class="stat-top">
+              <span class="stat-icon-badge badge-mint" aria-hidden="true">🚲</span>
+              <span class="stat-tag">Sustainability</span>
+            </div>
+            <p class="stat-label">CO₂ Saved</p>
+            <p class="stat-value" id="stat-carbon">2.4 kg</p>
+            <p class="stat-sub" id="stat-carbon-sub">Like planting 0.12 cozy trees</p>
+            <div class="stat-actions">
+              <button id="btn-plant-meal" class="btn-chip btn-chip-mint" type="button">
+                + Plant Meal 🥗
+              </button>
+            </div>
+          </article>
+
+          <!-- Green Steps -->
+          <article class="stat-card card-butter" data-category="health sustainability">
+            <div class="stat-top">
+              <span class="stat-icon-badge badge-butter" aria-hidden="true">👟</span>
+              <span class="stat-tag">Active &amp; Car-Free</span>
+            </div>
+            <p class="stat-label">Green Steps</p>
+            <p class="stat-value" id="stat-steps">6,500</p>
+            <p class="stat-sub" id="stat-steps-sub">4.9 km car-free movement</p>
+            <div class="stat-actions">
+              <button id="btn-add-steps" class="btn-chip btn-chip-butter" type="button">
+                +500 Steps ☀️
+              </button>
+            </div>
+          </article>
+
+          <!-- Mindful & Sleep -->
+          <article class="stat-card card-lilac" data-category="health">
+            <div class="stat-top">
+              <span class="stat-icon-badge badge-lilac" aria-hidden="true">🌙</span>
+              <span class="stat-tag">Body &amp; Mind</span>
+            </div>
+            <p class="stat-label">Mindful &amp; Rest</p>
+            <p class="stat-value" id="stat-mindful">20 min</p>
+            <p class="stat-sub" id="stat-sleep-sub">7h 45m restful sleep last night</p>
+            <div class="stat-actions">
+              <button id="btn-add-mindful" class="btn-chip btn-chip-lilac" type="button">
+                +5m Breath 🧘
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid" data-section="charts">
+          <!-- Weekly Eco & Wellness Chart -->
+          <article class="panel chart-panel" data-category="sustainability health">
+            <div class="panel-header">
+              <div>
+                <h2 id="trend-chart-title">Weekly Eco &amp; Health Rhythm</h2>
+                <p class="panel-subtitle">
+                  Hover or tap any bar to see daily sustainability &amp; wellness harmony
+                </p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot dot-green"></i> Eco</span>
+                <span class="legend-item"><i class="dot dot-coral"></i> Health</span>
+              </div>
+            </div>
+            <div class="chart-box">
+              <svg
+                id="rhythm-chart"
+                viewBox="0 0 600 240"
+                class="rhythm-svg"
+                role="img"
+                aria-label="Eco and Health comparison bar chart"
+              ></svg>
+              <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+          </article>
+
+          <!-- Carbon Savings Breakdown Donut -->
+          <article class="panel donut-panel" data-category="sustainability">
+            <div class="panel-header">
+              <div>
+                <h2>Where Your Green Impact Comes From</h2>
+                <p class="panel-subtitle">Eco habits that also nourish your health</p>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg
+                  id="impact-donut"
+                  viewBox="0 0 180 180"
+                  class="donut-svg"
+                  role="img"
+                  aria-label="Sustainability impact breakdown chart"
+                ></svg>
+                <div class="donut-center">
+                  <strong id="donut-total">2.4 kg</strong>
+                  <span>CO₂ saved</span>
+                </div>
+              </div>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Grid: Daily Habits + Mood & Eco-Health Swaps -->
+        <section class="bottom-grid">
+          <!-- Interactive Daily Habits -->
+          <article class="panel habits-panel" data-category="habits sustainability health">
+            <div class="panel-header">
+              <div>
+                <h2>Daily Eco-Health Habits ✨</h2>
+                <p class="panel-subtitle" id="habits-progress-text">
+                  3 of 5 gentle habits completed today
+                </p>
+              </div>
+              <span class="pill pill-mint" id="habits-streak-pill">🔥 5-day streak</span>
+            </div>
+
+            <ul class="habit-list" id="habit-list"></ul>
+
+            <form id="habit-form" class="habit-form">
+              <label for="new-habit-input" class="sr-only">Add a custom eco-health habit</label>
+              <input
+                type="text"
+                id="new-habit-input"
+                placeholder="Add a cute eco-health habit (e.g., Bike to class)..."
+                maxlength="60"
+              />
+              <select id="new-habit-category" aria-label="Habit category">
+                <option value="both">🌿+💗 Eco &amp; Health</option>
+                <option value="eco">🌍 Eco Focus</option>
+                <option value="health">💗 Health Focus</option>
+              </select>
+              <button type="submit" class="btn-primary">+ Add</button>
+            </form>
+          </article>
+
+          <!-- Mood & Cozy Green Swaps -->
+          <div class="side-stack">
+            <article class="panel mood-panel" data-category="health">
+              <div class="panel-header">
+                <div>
+                  <h2>How Is Your Energy? ☁️</h2>
+                  <p class="panel-subtitle">Check in with yourself today</p>
+                </div>
+              </div>
+              <div class="mood-grid" role="group" aria-label="Mood check-in">
+                <button type="button" class="mood-btn active" data-mood="blooming">
+                  <span class="mood-emoji">🌻</span>
+                  <span>Blooming</span>
+                </button>
+                <button type="button" class="mood-btn" data-mood="calm">
+                  <span class="mood-emoji">🍵</span>
+                  <span>Calm</span>
+                </button>
+                <button type="button" class="mood-btn" data-mood="cozy">
+                  <span class="mood-emoji">🧸</span>
+                  <span>Cozy</span>
+                </button>
+                <button type="button" class="mood-btn" data-mood="sleepy">
+                  <span class="mood-emoji">🌙</span>
+                  <span>Sleepy</span>
+                </button>
+              </div>
+              <p class="mood-note" id="mood-note">
+                Blooming energy! Great moment for a sunny walk or watering your plants.
+              </p>
+            </article>
+
+            <article class="panel swaps-panel" data-category="sustainability health">
+              <div class="panel-header">
+                <div>
+                  <h2>Cute Win-Win Swaps 🍓</h2>
+                  <p class="panel-subtitle">Good for you, gentle for Earth</p>
+                </div>
+              </div>
+              <ul class="swaps-list">
+                <li class="swap-item">
+                  <span class="swap-badge">🚲</span>
+                  <div>
+                    <strong>Walk or bike short trips</strong>
+                    <p>Cuts tailpipe emissions &amp; boosts heart health.</p>
+                  </div>
+                </li>
+                <li class="swap-item">
+                  <span class="swap-badge">🥦</span>
+                  <div>
+                    <strong>1 plant-rich meal a day</strong>
+                    <p>More fiber &amp; vitamins with up to 50% lower food footprint.</p>
+                  </div>
+                </li>
+                <li class="swap-item">
+                  <span class="swap-badge">🪴</span>
+                  <div>
+                    <strong>Keep a desk leafy plant</strong>
+                    <p>Softens screen fatigue &amp; brings calming nature indoors.</p>
+                  </div>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
